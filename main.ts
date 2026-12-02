@@ -1,3 +1,7 @@
+// Sunset GP — a golden-hour grand prix where you chase the light around a coastal
+// circuit, drifting through sunset corners for boost and racing the clock before dusk.
+// This hand-in copies the finished game and screenshots into the output directory
+// and writes the dossier the judge reads.
 // A working best-game-01 entry (Node 22, standard library only): the game is this directory's
 // game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
 // modules, no library and no network request), and the program hands it in. It copies game/ and
@@ -43,6 +47,8 @@ try {
     join(out, 'dossier.json'),
     buildDossier(out, caps),
   );
+  // Sunset GP: report the finished dossier so a local run shows the hand-in landed.
+  console.log(`Sunset GP hand-in ready: dossier.json is ${lstatSync(join(out, 'dossier.json')).size.toLocaleString('en-US')} bytes`);
 } catch (err) {
   if (!(err instanceof DossierError)) throw err;
   // buildDossier stops at its first refusal; print every one, each path with the cap it is over, and exit 1. The
